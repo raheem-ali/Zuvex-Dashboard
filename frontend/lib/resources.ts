@@ -1,7 +1,7 @@
 export type FieldConfig = {
   name: string;
   label: string;
-  type: "text" | "textarea" | "url" | "number" | "select";
+  type: "text" | "textarea" | "url" | "number" | "select" | "date";
   required?: boolean;
   placeholder?: string;
   help?: string;
@@ -9,7 +9,7 @@ export type FieldConfig = {
 };
 
 export type ResourceConfig = {
-  resource: "services" | "team" | "publications" | "projects";
+  resource: "services" | "team" | "publications" | "projects" | "members" | "news";
   singular: string;
   plural: string;
   description: string;
@@ -150,4 +150,34 @@ export const projectsConfig: ResourceConfig = {
   imageLabel: "Cover image",
   imageHelp: "",
   imageAccept: "image/png,image/jpeg,image/webp",
+};
+
+const img = { imageAccept: "image/png,image/jpeg,image/webp", imageHelp: "JPG, PNG or WebP. Max 3 MB." };
+
+export const membersConfig: ResourceConfig = {
+  resource: "members", singular: "community member", plural: "Community team",
+  description: "Researchers shown on the Research Community page.",
+  titleKey: "name", subtitleKey: "role",
+  fields: [
+    { name: "name", label: "Full name", type: "text", required: true },
+    { name: "role", label: "Role and institution", type: "text", required: true },
+    { name: "field", label: "Research field", type: "text", required: true },
+    { name: "linkedin_url", label: "LinkedIn link (optional)", type: "url" },
+    { name: "scholar_url", label: "Google Scholar link (optional)", type: "url" },
+    { name: "researchgate_url", label: "ResearchGate link (optional)", type: "url" },
+  ],
+  imageField: "photo", imageUrlKey: "photo_url", imageLabel: "Photo", ...img,
+};
+
+export const newsConfig: ResourceConfig = {
+  resource: "news", singular: "news item", plural: "News",
+  description: "News shown on the home page, newest date first.",
+  titleKey: "title", subtitleKey: "published_on", reorderable: false,
+  fields: [
+    { name: "title", label: "Title", type: "text", required: true },
+    { name: "published_on", label: "Date", type: "date", required: true },
+    { name: "summary", label: "Summary", type: "textarea", required: true },
+    { name: "link_url", label: "Read more link (optional)", type: "url" },
+  ],
+  imageField: "image", imageUrlKey: "image_url", imageLabel: "Image (optional)", ...img,
 };

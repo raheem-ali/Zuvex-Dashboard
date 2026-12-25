@@ -9,6 +9,9 @@ import {
   FolderKanban,
   FileText,
   User,
+  Newspaper,
+  Hash,
+  GraduationCap,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -21,6 +24,9 @@ const content: Item[] = [
   { label: "Team", href: "/dashboard/team", icon: Users },
   { label: "Projects", href: "/dashboard/projects", icon: FolderKanban },
   { label: "Publications", href: "/dashboard/publications", icon: FileText },
+  { label: "Community team", href: "/dashboard/members", icon: GraduationCap },
+  { label: "News", href: "/dashboard/news", icon: Newspaper },
+  { label: "Site numbers", href: "/dashboard/stats", icon: Hash },
 ];
 
 const account: Item[] = [
